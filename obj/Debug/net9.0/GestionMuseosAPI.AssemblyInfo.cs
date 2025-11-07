@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("GestionMuseosAPI")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+33610fd687d0cec1b5e21bdd147aaf6d6e3abc84")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+4139e737c87ca051147e8ada8a112a9d51ab3a62")]
 [assembly: System.Reflection.AssemblyProductAttribute("GestionMuseosAPI")]
 [assembly: System.Reflection.AssemblyTitleAttribute("GestionMuseosAPI")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

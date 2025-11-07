@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "VeA3iMpp0xU=",
+  "dgSpecHash": "CuL+C6vBQDQ=",
   "success": true,
-  "projectFilePath": "C:\\Users\\imale\\OneDrive\\Escritorio\\Coding Projects\\MuseumSearch\\gestionmuseosapi\\GestionMuseosAPI.csproj",
+  "projectFilePath": "C:\\Users\\imale\\OneDrive\\Escritorio\\GestionMuseosAPI\\GestionMuseosAPI.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\imale\\.nuget\\packages\\microsoft.aspnetcore.openapi\\9.0.9\\microsoft.aspnetcore.openapi.9.0.9.nupkg.sha512",
     "C:\\Users\\imale\\.nuget\\packages\\microsoft.entityframeworkcore\\9.0.10\\microsoft.entityframeworkcore.9.0.10.nupkg.sha512",
@@ -24,6 +24,7 @@
     "C:\\Users\\imale\\.nuget\\packages\\njsonschema.annotations\\11.5.2\\njsonschema.annotations.11.5.2.nupkg.sha512",
     "C:\\Users\\imale\\.nuget\\packages\\njsonschema.newtonsoftjson\\11.5.2\\njsonschema.newtonsoftjson.11.5.2.nupkg.sha512",
     "C:\\Users\\imale\\.nuget\\packages\\njsonschema.yaml\\11.5.2\\njsonschema.yaml.11.5.2.nupkg.sha512",
+    "C:\\Users\\imale\\.nuget\\packages\\npgsql\\9.0.4\\npgsql.9.0.4.nupkg.sha512",
     "C:\\Users\\imale\\.nuget\\packages\\nswag.annotations\\14.6.2\\nswag.annotations.14.6.2.nupkg.sha512",
     "C:\\Users\\imale\\.nuget\\packages\\nswag.aspnetcore\\14.6.2\\nswag.aspnetcore.14.6.2.nupkg.sha512",
     "C:\\Users\\imale\\.nuget\\packages\\nswag.core\\14.6.2\\nswag.core.14.6.2.nupkg.sha512",

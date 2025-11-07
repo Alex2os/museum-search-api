@@ -10,7 +10,8 @@
         "dependencies": {
           "Microsoft.AspNetCore.OpenApi": "9.0.9",
           "Microsoft.EntityFrameworkCore.InMemory": "9.0.10",
-          "NSwag.AspNetCore": "14.6.2"
+          "NSwag.AspNetCore": "14.6.2",
+          "Npgsql": "9.0.4"
         },
         "runtime": {
           "GestionMuseosAPI.dll": {}
@@ -218,6 +219,17 @@
           "lib/net8.0/NJsonSchema.Yaml.dll": {
             "assemblyVersion": "11.5.2.0",
             "fileVersion": "11.5.2.0"
+          }
+        }
+      },
+      "Npgsql/9.0.4": {
+        "dependencies": {
+          "Microsoft.Extensions.Logging.Abstractions": "9.0.10"
+        },
+        "runtime": {
+          "lib/net8.0/Npgsql.dll": {
+            "assemblyVersion": "9.0.4.0",
+            "fileVersion": "9.0.4.0"
           }
         }
       },
@@ -443,6 +455,13 @@
       "sha512": "sha512-1H835IiOxO5tpqpTN4Ibs0qymHbobHoYr+2K3ZdUVpzwlFDgaGflKmKT+7Hj4cBxKBsNs+MxTeCOEeM+PN1VRw==",
       "path": "njsonschema.yaml/11.5.2",
       "hashPath": "njsonschema.yaml.11.5.2.nupkg.sha512"
+    },
+    "Npgsql/9.0.4": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-68BASXH0FAEuL/J4J0eRfYC8/3vzqQTmoW8zDzNf0JgaVxc7LZeEkS6jaG0ib3voFLxY5ZiCwJG+uQM+mzuu0Q==",
+      "path": "npgsql/9.0.4",
+      "hashPath": "npgsql.9.0.4.nupkg.sha512"
     },
     "NSwag.Annotations/14.6.2": {
       "type": "package",

@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\imale\\OneDrive\\Escritorio\\Coding Projects\\MuseumSearch\\gestionmuseosapi\\GestionMuseosAPI.csproj": {}
+    "C:\\Users\\imale\\OneDrive\\Escritorio\\GestionMuseosAPI\\GestionMuseosAPI.csproj": {}
   },
   "projects": {
-    "C:\\Users\\imale\\OneDrive\\Escritorio\\Coding Projects\\MuseumSearch\\gestionmuseosapi\\GestionMuseosAPI.csproj": {
+    "C:\\Users\\imale\\OneDrive\\Escritorio\\GestionMuseosAPI\\GestionMuseosAPI.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\imale\\OneDrive\\Escritorio\\Coding Projects\\MuseumSearch\\gestionmuseosapi\\GestionMuseosAPI.csproj",
+        "projectUniqueName": "C:\\Users\\imale\\OneDrive\\Escritorio\\GestionMuseosAPI\\GestionMuseosAPI.csproj",
         "projectName": "GestionMuseosAPI",
-        "projectPath": "C:\\Users\\imale\\OneDrive\\Escritorio\\Coding Projects\\MuseumSearch\\gestionmuseosapi\\GestionMuseosAPI.csproj",
+        "projectPath": "C:\\Users\\imale\\OneDrive\\Escritorio\\GestionMuseosAPI\\GestionMuseosAPI.csproj",
         "packagesPath": "C:\\Users\\imale\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\imale\\OneDrive\\Escritorio\\Coding Projects\\MuseumSearch\\gestionmuseosapi\\obj\\",
+        "outputPath": "C:\\Users\\imale\\OneDrive\\Escritorio\\GestionMuseosAPI\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -62,6 +62,10 @@
             "NSwag.AspNetCore": {
               "target": "Package",
               "version": "[14.6.2, )"
+            },
+            "Npgsql": {
+              "target": "Package",
+              "version": "[9.0.4, )"
             }
           },
           "imports": [
