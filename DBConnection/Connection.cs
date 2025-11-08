@@ -6,16 +6,23 @@ public class Connection
 
     public Connection() // when a connection object is created here is the data used for the database. in this case we are just using one database, so this stays as default.
     {
+        
     }
 
     private NpgsqlConnection CreateConnection() // this is the method to create the connection.
     {
-        var connection_string = Environment.GetEnvironmentVariable("DATABASE_URL"); // first we create a connection string builder. this string allows us to put all the data to connect to the database.
-
-        if (connection_string == null) throw new Exception("database url not defined");
+        // var connection_string = Environment.GetEnvironmentVariable("DATABASE_URL"); // first we create a connection string builder. this string allows us to put all the data to connect to the database.
+        var connection_string = new NpgsqlConnectionStringBuilder();
+        
+        // this should be changed to environment variables so they are not hard-coded like this. should change this later in the backend host, which is Render.
+        connection_string.Host = Environment.GetEnvironmentVariable("DB_HOST");
+        connection_string.Username = Environment.GetEnvironmentVariable("DB_USERNAME");
+        connection_string.Password = Environment.GetEnvironmentVariable("DB_PASSWORD");
+        connection_string.Database = Environment.GetEnvironmentVariable("DB_DATABASE");
+        connection_string.Port = int.Parse(Environment.GetEnvironmentVariable("DB_PORT"));
 
         // we create a new connection with our connection_string.
-        DBConnection = new NpgsqlConnection(connection_string);
+        DBConnection = new NpgsqlConnection(connection_string.ConnectionString);
 
         // we do a try catch in case there's an error or something.
         try

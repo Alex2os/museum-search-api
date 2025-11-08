@@ -5,14 +5,15 @@ namespace GestionMuseosAPI.Models;
 
 public class Museo
 {
-    public int museo_id;
-    public string nombre;
-    public string direccion;
-    public string codigo_postal;
-    public string telefono;
-    public string horario;
-    public int tipo_museo_id;
-    public int municipio_id;
+    // we have to put {get; set;} in the attributes like in avalonia so these can be serialized to json by the api.
+    public int museo_id { get; set; }
+    public string nombre { get; set; }
+    public string direccion { get; set; }
+    public string codigo_postal { get; set; }
+    public string telefono { get; set; }
+    public string horario { get; set; }
+    public int tipo_museo_id { get; set; }
+    public int municipio_id { get; set; }
 
     public Museo(int _museo_id, string _nombre, string _direccion, string _codigo_postal, string _telefono, string _horario, int _tipo_museo_id, int _municipio_id)
     {

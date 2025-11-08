@@ -22,7 +22,7 @@ namespace GestionMuseosAPI.Controllers // namespace is just to determine what na
 
             try
             {
-                var command = new NpgsqlCommand(query, con.DBConnection); // we first create a command, including the query and the db connection.
+                var command = new NpgsqlCommand("SELECT * FROM museo WHERE nombre ="+query+";", con.DBConnection); // we first create a command, including the query and the db connection.
                 var reader = command.ExecuteReader(); // then we execute the query.
 
                 int number_of_columns = reader.FieldCount; // this is just to get the number of columns of the resulting query. this is so when printing (or returning) the data we do it automatically.
@@ -41,16 +41,16 @@ namespace GestionMuseosAPI.Controllers // namespace is just to determine what na
                     query_results.Add(new Museo(id, name, direccion, codigo_postal, telefono, horario, tipo_museo_id, municipio_id)); // we add to the list the whole row with a museo object. here is where we use the museo class, to add new objects to a list so we can return that list as json.
 
                     // the following for and part is just to print the values in console as a debugging message, though this will not be seen.
-                    for (int i = 0; i < number_of_columns; i++) // we do a for for each row to print each column.
-                    {
-                        Console.Write(reader.GetValue(i) + " "); // we can use console.write to just write without skipping to a new line. with reader.getvalue we get the value of the column in question. i represents the actual column.
-                    }
-                    Console.WriteLine(""); // as we are using write instead of writeline in the for, we use a writeline at the end to skip to a new line.
+                    //for (int i = 0; i < number_of_columns; i++) // we do a for for each row to print each column.
+                    //{
+                    //    Console.Write(reader.GetValue(i) + " "); // we can use console.write to just write without skipping to a new line. with reader.getvalue we get the value of the column in question. i represents the actual column.
+                    //}
+                    // Console.WriteLine(""); // as we are using write instead of writeline in the for, we use a writeline at the end to skip to a new line.
                 }
             }
             catch (Exception ex) { throw ex; }
 
-            return Ok(query_results);
+            return Ok(query_results); // with this we can turn our list into a json file, so the api returns whatever we found in the db.
         }
     }
 }
