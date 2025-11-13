@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\imale\\OneDrive\\Escritorio\\MuseumSearchApi\\GestionMuseosAPI.csproj": {}
+    "C:\\Users\\imale\\OneDrive\\Escritorio\\Coding Projects\\MuseumSearchDBAPI\\GestionMuseosAPI.csproj": {}
   },
   "projects": {
-    "C:\\Users\\imale\\OneDrive\\Escritorio\\MuseumSearchApi\\GestionMuseosAPI.csproj": {
+    "C:\\Users\\imale\\OneDrive\\Escritorio\\Coding Projects\\MuseumSearchDBAPI\\GestionMuseosAPI.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\imale\\OneDrive\\Escritorio\\MuseumSearchApi\\GestionMuseosAPI.csproj",
+        "projectUniqueName": "C:\\Users\\imale\\OneDrive\\Escritorio\\Coding Projects\\MuseumSearchDBAPI\\GestionMuseosAPI.csproj",
         "projectName": "GestionMuseosAPI",
-        "projectPath": "C:\\Users\\imale\\OneDrive\\Escritorio\\MuseumSearchApi\\GestionMuseosAPI.csproj",
+        "projectPath": "C:\\Users\\imale\\OneDrive\\Escritorio\\Coding Projects\\MuseumSearchDBAPI\\GestionMuseosAPI.csproj",
         "packagesPath": "C:\\Users\\imale\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\imale\\OneDrive\\Escritorio\\MuseumSearchApi\\obj\\",
+        "outputPath": "C:\\Users\\imale\\OneDrive\\Escritorio\\Coding Projects\\MuseumSearchDBAPI\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"

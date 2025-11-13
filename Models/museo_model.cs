@@ -12,10 +12,10 @@ public class Museo
     public string codigo_postal { get; set; }
     public string telefono { get; set; }
     public string horario { get; set; }
-    public int tipo_museo_id { get; set; }
-    public int municipio_id { get; set; }
+    public string tipo_museo { get; set; }
+    public string municipio { get; set; }
 
-    public Museo(int _museo_id, string _nombre, string _direccion, string _codigo_postal, string _telefono, string _horario, int _tipo_museo_id, int _municipio_id)
+    public Museo(int _museo_id, string _nombre, string _direccion, string _codigo_postal, string _telefono, string _horario, string _tipo_museo, string _municipio)
     {
         museo_id = _museo_id;
         nombre = _nombre;
@@ -23,7 +23,7 @@ public class Museo
         codigo_postal = _codigo_postal;
         telefono = _telefono;
         horario = _horario;
-        tipo_museo_id = _tipo_museo_id;
-        municipio_id = _municipio_id;
+        tipo_museo = _tipo_museo;
+        municipio = _municipio;
     }
 }

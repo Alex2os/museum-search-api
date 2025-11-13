@@ -22,7 +22,31 @@ namespace GestionMuseosAPI.Controllers // namespace is just to determine what na
 
             try
             {
-                var command = new NpgsqlCommand("SELECT * FROM museo WHERE nombre ="+query+";", con.DBConnection); // we first create a command, including the query and the db connection.
+                // even if the user types something like "muse" or "MuSe", with this query we have below we will get the results no matter the uppercase or lowercase of the letters.
+                // ilike is used so the search is not case sensitive, so we get the results no matter the uppercase or lowercase.
+
+                // our sql query is the following one. this is to get all the parameters and also dont get the numbers from municipio_id and tipo_museo, but get the actual names that are related to that values.
+                var sql_query = @"
+                SELECT 
+                m.museo_id,
+                m.nombre AS museo_nombre,
+                m.direccion,
+                m.codigo_postal,
+                m.telefono,
+                m.horario,
+                tm.tipo AS tipo_museo,
+                u.nombre AS municipio
+                FROM museo m
+                JOIN tipo_museo tm 
+                ON m.tipo_museo_id = tm.tipo_museo_id
+                JOIN municipio u
+                ON m.municipio_id = u.municipio_id
+                WHERE m.nombre ILIKE '%' || @query || '%';
+                ";
+
+                var command = new NpgsqlCommand(sql_query, con.DBConnection); // we first create a command, including the query and the db connection.
+                command.Parameters.AddWithValue("@query", query); // we add this so the @query is replaced by our variable query. this prevents sql injection and other problems.
+
                 var reader = command.ExecuteReader(); // then we execute the query.
 
                 int number_of_columns = reader.FieldCount; // this is just to get the number of columns of the resulting query. this is so when printing (or returning) the data we do it automatically.
@@ -35,10 +59,10 @@ namespace GestionMuseosAPI.Controllers // namespace is just to determine what na
                     var codigo_postal = reader.GetString(3);
                     var telefono = reader.GetString(4);
                     var horario = reader.GetString(5);
-                    var tipo_museo_id = reader.GetInt32(6);
-                    var municipio_id = reader.GetInt32(7);
+                    var tipo_museo = reader.GetString(6);
+                    var municipio = reader.GetString(7);
 
-                    query_results.Add(new Museo(id, name, direccion, codigo_postal, telefono, horario, tipo_museo_id, municipio_id)); // we add to the list the whole row with a museo object. here is where we use the museo class, to add new objects to a list so we can return that list as json.
+                    query_results.Add(new Museo(id, name, direccion, codigo_postal, telefono, horario, tipo_museo, municipio)); // we add to the list the whole row with a museo object. here is where we use the museo class, to add new objects to a list so we can return that list as json.
 
                     // the following for and part is just to print the values in console as a debugging message, though this will not be seen.
                     //for (int i = 0; i < number_of_columns; i++) // we do a for for each row to print each column.
