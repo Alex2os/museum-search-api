@@ -15,7 +15,7 @@ namespace UserLoginAPI.Controllers
             var con = new Connection();
             con.connectToDB();
 
-            var sql_query = "SELECT * FROM usuario WHERE nombre = @user_name AND contrasena = @user_password;";
+            var sql_query = "SELECT * FROM usuario WHERE nombre_usuario = @user_name AND contrasena = @user_password;";
 
             var command = new NpgsqlCommand(sql_query, con.DBConnection);
 
