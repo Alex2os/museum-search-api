@@ -42,7 +42,7 @@ namespace GestionMuseosAPI.Controllers // namespace is just to determine what na
                 JOIN municipio u
                 ON m.municipio_id = u.municipio_id
                 WHERE m.nombre ILIKE '%' || @query || '%';
-                ";
+                "; // in this case we use the || || to concatenate the @query to the % strings, so we can do the search correctly. it's not necessary for us to put || when adding a @variable or something like that, but in this case we do so.
 
                 var command = new NpgsqlCommand(sql_query, con.DBConnection); // we first create a command, including the query and the db connection.
                 command.Parameters.AddWithValue("@query", query); // we add this so the @query is replaced by our variable query. this prevents sql injection and other problems.
