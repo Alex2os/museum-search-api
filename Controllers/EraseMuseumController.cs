@@ -22,10 +22,10 @@ namespace EraseMuseumAPI.Controllers
             var con = new Connection();
             con.connectToDB();
 
-            var sql_query = "DELETE FROM museo WHERE museo_id = @index;";
+            var sql_query = "DELETE FROM museo WHERE museo_id = @museo_id;";
 
             var command = new NpgsqlCommand(sql_query, con.DBConnection);
-            command.Parameters.AddWithValue("@index", req.index);
+            command.Parameters.AddWithValue("@museo_id", req.museo_id);
             
             int affected_rows = command.ExecuteNonQuery(); // we use the executenonquery for querys like update, delete, etc., where those querys don't return some columns to read.
             // the affectedrows variable is used to check how many rows have been affected by our query, then we can do an if condition to check with a value, like we do in the following lines of code.
@@ -34,7 +34,7 @@ namespace EraseMuseumAPI.Controllers
             {
                 success = false,
                 message = "The query has not been executed correctly.",
-                museum_id = req.index,
+                museum_id = req.museo_id,
             });
             else return Ok(new
             {
