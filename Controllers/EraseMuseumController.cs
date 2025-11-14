@@ -22,7 +22,7 @@ namespace EraseMuseumAPI.Controllers
             var con = new Connection();
             con.connectToDB();
 
-            var sql_query = "DELETE FROM USUARIO WHERE usuario_id = @index;";
+            var sql_query = "DELETE FROM museo WHERE museo_id = @index;";
 
             var command = new NpgsqlCommand(sql_query, con.DBConnection);
             command.Parameters.AddWithValue("@index", req.index);
