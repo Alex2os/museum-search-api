@@ -34,6 +34,7 @@ namespace EraseMuseumAPI.Controllers
             {
                 success = false,
                 message = "The query has not been executed correctly.",
+                museum_id = req.index,
             });
             else return Ok(new
             {
