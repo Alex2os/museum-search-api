@@ -11,7 +11,6 @@ import java.util.logging.Logger;
 
 /**
  * Configuración de conexión a la base de datos PostgreSQL
- * Esta clase reemplaza la clase Connection.cs del proyecto original
  */
 @Configuration
 public class DatabaseConfig {
@@ -29,23 +28,30 @@ public class DatabaseConfig {
     
     @Value("${spring.datasource.driver-class-name}")
     private String driverClassName;
-    
-    /**
-     * Configura el DataSource para PostgreSQL
-     * Equivalente al método CreateConnection en C#
-     */
+
     @Bean
+    @SuppressWarnings("null") 
     public DataSource dataSource() {
+        if (driverClassName == null || dbUrl == null || dbUsername == null || dbPassword == null) {
+            throw new IllegalStateException("Database configuration properties cannot be null. " +
+                "Please check your environment variables.");
+        }
+
+        String driver = driverClassName;
+        String url = dbUrl;
+        String username = dbUsername;
+        String password = dbPassword;
+        
         DriverManagerDataSource dataSource = new DriverManagerDataSource();
         
         try {
-            dataSource.setDriverClassName(driverClassName);
-            dataSource.setUrl(dbUrl);
-            dataSource.setUsername(dbUsername);
-            dataSource.setPassword(dbPassword);
+            dataSource.setDriverClassName(driver);
+            dataSource.setUrl(url);
+            dataSource.setUsername(username);
+            dataSource.setPassword(password);
             
             logger.info("Connection is successful");
-            logger.info("Database URL: " + dbUrl);
+            logger.info("Database URL: " + url);
             
         } catch (Exception ex) {
             logger.severe("Error creating database connection: " + ex.getMessage());
@@ -54,13 +60,13 @@ public class DatabaseConfig {
         
         return dataSource;
     }
-    
-    /**
-     * Crea el JdbcTemplate que se usará en los controladores
-     * para ejecutar queries SQL
-     */
+  
     @Bean
+    @SuppressWarnings("null") 
     public JdbcTemplate jdbcTemplate(DataSource dataSource) {
+        if (dataSource == null) {
+            throw new IllegalStateException("DataSource cannot be null");
+        }
         return new JdbcTemplate(dataSource);
     }
 }

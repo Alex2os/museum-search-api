@@ -21,14 +21,18 @@ import java.util.Map;
 @RequestMapping("/api/erasemuseum")
 public class EraseMuseumController {
     
-    @Autowired
-    private JdbcTemplate jdbcTemplate;
+    private final JdbcTemplate jdbcTemplate;
     
     @Value("${app.authorized.role}")
     private String authorizedRole;
     
     @Value("${app.action.erase.museum}")
     private String eraseMuseumAction;
+    
+    @Autowired
+    public EraseMuseumController(JdbcTemplate jdbcTemplate) {
+        this.jdbcTemplate = jdbcTemplate;
+    }
     
     /**
      * Endpoint para eliminar un museo

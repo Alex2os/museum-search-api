@@ -23,14 +23,18 @@ import java.util.Map;
 @RequestMapping("/api/getusers")
 public class GetUsersController {
     
-    @Autowired
-    private JdbcTemplate jdbcTemplate;
+    private final JdbcTemplate jdbcTemplate;
     
     @Value("${app.authorized.role}")
     private String authorizedRole;
     
     @Value("${app.action.get.users}")
     private String getUsersAction;
+    
+    @Autowired
+    public GetUsersController(JdbcTemplate jdbcTemplate) {
+        this.jdbcTemplate = jdbcTemplate;
+    }
     
     /**
      * Endpoint para obtener lista de usuarios
@@ -55,13 +59,13 @@ public class GetUsersController {
             String sqlQuery = "SELECT usuario_id, nombre_usuario, correo FROM usuario";
             
             // Ejecutar query y mapear resultados
-            List<Usuario> usersObtained = jdbcTemplate.query(sqlQuery, (rs, rowNum) -> {
-                return new Usuario(
+            List<Usuario> usersObtained = jdbcTemplate.query(sqlQuery, (rs, rowNum) -> 
+                new Usuario(
                     rs.getInt("usuario_id"),
                     rs.getString("nombre_usuario"),
                     rs.getString("correo")
-                );
-            });
+                )
+            );
             
             // Retornar lista de usuarios
             return ResponseEntity.ok(usersObtained);

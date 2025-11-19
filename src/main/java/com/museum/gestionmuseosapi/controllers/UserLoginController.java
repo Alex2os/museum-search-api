@@ -20,8 +20,12 @@ import java.util.Map;
 @RequestMapping("/api/userlogin")
 public class UserLoginController {
     
+    private final JdbcTemplate jdbcTemplate;
+    
     @Autowired
-    private JdbcTemplate jdbcTemplate;
+    public UserLoginController(JdbcTemplate jdbcTemplate) {
+        this.jdbcTemplate = jdbcTemplate;
+    }
     
     /**
      * Endpoint para login de usuario
@@ -36,8 +40,6 @@ public class UserLoginController {
         Map<String, Object> response = new HashMap<>();
         
         try {
-            String sqlQuery = "SELECT * FROM usuario WHERE nombre_usuario = ? AND contrasena = ?";
-            
             // Ejecutar query para verificar credenciales
             Integer count = jdbcTemplate.queryForObject(
                 "SELECT COUNT(*) FROM usuario WHERE nombre_usuario = ? AND contrasena = ?",
