@@ -20,7 +20,6 @@ Write-Host ""
 $mavenVersion = mvn -version 2>$null
 if (-not $mavenVersion) {
     Write-Host "ERROR: Maven no está instalado o no está en el PATH" -ForegroundColor Red
-    Write-Host "Por favor instala Maven desde: https://maven.apache.org/download.cgi" -ForegroundColor Yellow
     exit 1
 }
 
@@ -32,7 +31,6 @@ Write-Host ""
 $javaVersion = java -version 2>&1
 if (-not $javaVersion) {
     Write-Host "ERROR: Java no está instalado o no está en el PATH" -ForegroundColor Red
-    Write-Host "Por favor instala Java 17+ desde: https://adoptium.net/" -ForegroundColor Yellow
     exit 1
 }
 
